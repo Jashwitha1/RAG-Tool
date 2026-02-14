@@ -13,11 +13,11 @@ REPO_PATH = os.getenv("REPO_PATH", ".")
 CODE_EXTENSIONS = [".py", ".js", ".ts", ".java", ".cpp", ".c", ".go", ".rs"]
 
 # Chunking settings
-CHUNK_SIZE = 500
-OVERLAP = 100
+CHUNK_SIZE = 250  # Smaller chunks for faster processing
+OVERLAP = 50
 
 # Search settings
-TOP_K = 5
+TOP_K = 3  # Fewer results for faster generation
 
 # Embedding model
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"

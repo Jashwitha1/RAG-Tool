@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Tool - Code Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🚀 RAG Tool</h1>
+                <p>Retrieval Augmented Generation for Code Analysis</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="section upload-section">
+                <h2>📁 Upload Your Code</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <p>Drag and drop files here or click to select</p>
+                    <input 
+                        type="file" 
+                        id="fileInput" 
+                        multiple 
+                        accept=".py,.js,.ts,.java,.cpp,.c,.go,.rs,.txt"
+                        style="display: none;"
+                    >
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Select Files
+                    </button>
+                    <p class="small-text">Supported: Python, JavaScript, TypeScript, Java, C++, Go, Rust, Text</p>
+                </div>
+                
+                <div class="local-path">
+                    <label for="repoPathInput">Or use a local repository path on this machine:</label>
+                    <input type="text" id="repoPathInput" placeholder="/Users/you/projects/my-repo" />
+                    <button class="btn btn-secondary" onclick="useRepoPath()">Use Local Path</button>
+                    <p class="small-text">The server must be running on the same machine and the path must be accessible.</p>
+                </div>
+                <div id="uploadStatus" class="status-message" style="display: none;"></div>
+            </section>
+
+            <!-- Status Section -->
+            <section class="section status-section">
+                <h2>📊 Status</h2>
+                <div id="statusInfo" class="status-box">
+                    <p>Loading status...</p>
+                </div>
+            </section>
+
+            <!-- Query Section -->
+            <section class="section query-section">
+                <h2>❓ Ask About Your Code</h2>
+                <div class="query-container">
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="What does this function do? How does authentication work? etc."
+                        rows="4"
+                        disabled
+                    ></textarea>
+                    <button id="queryBtn" class="btn btn-success" onclick="submitQuery()" disabled>
+                        Ask Question
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="section results-section" id="resultsSection" style="display: none;">
+                <h2>📌 Answer</h2>
+                <div id="answerBox" class="answer-box">
+                    <p id="answerText"></p>
+                </div>
+
+                <h3>📄 Retrieved Code Snippets</h3>
+                <div id="snippetsContainer"></div>
+            </section>
+
+            <!-- Error Section -->
+            <div id="errorBox" class="error-box" style="display: none;"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ | Powered by Ollama + FAISS</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
